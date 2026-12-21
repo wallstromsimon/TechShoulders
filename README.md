@@ -112,12 +112,12 @@ the homepage and a real 404 response before retiring the Pages project.
 
 ```
 src/
+├── content.config.ts  # Collection schemas and loaders
 ├── content/           # Content collections
-│   ├── config.ts      # Collection schemas
 │   ├── people/        # Person profiles (MDX)
 │   ├── works/         # Project/tool entries (MDX)
 │   ├── institutions/  # University/lab/org entries (MDX)
-│   └── edges/         # Relationship data (JSON)
+│   └── packs/         # Curated learning paths (MDX)
 ├── components/        # Reusable components (Astro + React)
 ├── layouts/           # Page layouts
 ├── lib/               # Data loading utilities

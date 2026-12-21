@@ -134,7 +134,7 @@ pnpm optimize:images  # Resize images to 440px width for web
 
 ## Key files
 
-- `src/content/config.ts` — Collection schemas (Zod validation)
+- `src/content.config.ts` — Collection schemas (Zod validation)
 - `src/lib/data.ts` — Data loading helpers (findNodeById, listNodes, loadAllEdges, buildGraphData, etc.)
 - `src/pages/node/[id].astro` — Unified node renderer for all types
 - `src/pages/graph.astro` — Interactive influence graph page
