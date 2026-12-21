@@ -4,7 +4,7 @@ set -eu
 # The build hook runs for both "wrangler deploy" and "wrangler preview".
 # Both are reported as WRANGLER_COMMAND=deploy by the pinned Wrangler.
 run_wrangler() {
-  exec pnpm dlx --allow-build=workerd --allow-build=esbuild wrangler@4.176.1 "$@"
+  exec pnpm exec wrangler "$@"
 }
 
 requested=${1:-}
