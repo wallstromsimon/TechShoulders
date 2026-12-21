@@ -8,7 +8,7 @@ TechShoulders is an "IMDb for tech pioneers" — a static-first site with an exp
 
 - **Framework:** Astro (static output)
 - **Package manager:** pnpm (NEVER use npm or yarn)
-- **Hosting:** Cloudflare Pages
+- **Hosting:** Cloudflare Workers Static Assets (see README.md for guarded deployments)
 - **Graph:** Cytoscape.js (React island)
 - **Search:** Fuse.js (client-side fuzzy search)
 - **No backend for MVP**
@@ -120,7 +120,7 @@ pnpm install          # Install dependencies
 pnpm dev              # Start dev server
 pnpm build            # Build for production
 pnpm preview          # Preview production build
-pnpm ci               # Run all CI checks locally
+pnpm run ci           # Run all CI checks locally
 pnpm validate         # Validate content schemas and edges
 pnpm typecheck        # TypeScript type checking
 pnpm lint             # ESLint code quality

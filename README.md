@@ -54,7 +54,7 @@ All content is stored in the repo (content-as-code):
 
 - **Framework:** Astro (static output)
 - **Package manager:** pnpm
-- **Hosting:** Cloudflare Pages
+- **Hosting:** Cloudflare Workers Static Assets
 - **Graph visualization:** Cytoscape.js (React island)
 - **Architecture:**
   - Content collections + schema validation
@@ -65,7 +65,7 @@ All content is stored in the repo (content-as-code):
 
 ```bash
 # Install dependencies
-pnpm install
+pnpm install --frozen-lockfile
 
 # Start development server
 pnpm dev
@@ -77,17 +77,36 @@ pnpm build
 pnpm preview
 ```
 
-## Cloudflare Pages deployment
+## Deployment
 
-Configure your Cloudflare Pages project with:
+Workers Builds serves `dist/` as static assets on `techshoulders-web`.
+Use the repository root as the build directory. Read Node from
+`.node-version` and pnpm from `package.json` (`packageManager`). Leave
+`NODE_VERSION` and `PNPM_VERSION` unset.
 
-| Setting          | Value          |
-| ---------------- | -------------- |
-| Build command    | `pnpm build`   |
-| Output directory | `dist`         |
-| Install command  | `pnpm install` |
+| Setting               | Value                                  |
+| --------------------- | -------------------------------------- |
+| Production branch     | `main`                                 |
+| Build command         | `pnpm build`                           |
+| Deploy command        | `sh scripts/publish-worker.sh deploy`  |
+| Non-production builds | Enabled                                |
+| Version command       | `sh scripts/publish-worker.sh preview` |
 
-The site is fully static and requires no server-side runtime.
+Push a branch to get an isolated Worker Preview. Merge into `main` to
+release. The wrapper checks the branch before invoking the pinned Wrangler
+version. A build hook rejects direct publishes. To validate the generated
+assets locally, run `pnpm build` followed by `sh scripts/publish-worker.sh dry-run`.
+Preview and production `workers.dev` URLs send `X-Robots-Tag: noindex`.
+
+Keep both `techshoulders.kihlbergwallstrom.com` and `techshoulders.simonwallstrom.se`
+active. The first is the canonical site. The two nested `www` hostnames are
+Worker custom domains for TLS. Configure a Cloudflare Single Redirect in
+each zone from the exact `www` hostname to its matching non-`www` HTTPS
+hostname with a 301, preserving the path and query string.
+
+For the initial cutover, test the branch preview before releasing the
+custom domains from Pages. Deploy from `main`, then confirm TLS, redirects,
+the homepage and a real 404 response before retiring the Pages project.
 
 ## Project structure
 
@@ -164,7 +183,7 @@ All PRs are automatically validated for:
 
 ```bash
 # Run all CI checks locally
-pnpm ci
+pnpm run ci
 ```
 
 ## Scripts
@@ -178,7 +197,7 @@ pnpm typecheck    # TypeScript type checking
 pnpm lint         # ESLint code quality
 pnpm format:check # Check code formatting
 pnpm check-links  # Validate internal links and sources
-pnpm ci           # Run all checks (typecheck, lint, format, validate, links, build)
+pnpm run ci       # Run all checks, worker guard tests and build
 
 # Content CLI tools
 pnpm new:person <slug>       # Create a new person (e.g., pnpm new:person ada-lovelace)

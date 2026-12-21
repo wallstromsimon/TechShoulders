@@ -19,14 +19,15 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "ci": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm validate && pnpm check-links && pnpm build",
+    "ci": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:worker && pnpm validate && pnpm check-links && pnpm build",
     "generate:og": "node scripts/generate-og-image.mjs",
     "generate:og:packs": "node scripts/generate-pack-og-images.mjs",
     "generate:graph": "node scripts/generate-graph-data.mjs",
     "new:person": "node scripts/new-person.js",
     "new:work": "node scripts/new-work.js",
     "new:institution": "node scripts/new-institution.js",
-    "optimize:images": "node scripts/optimize-images.js"
+    "optimize:images": "node scripts/optimize-images.js",
+    "test:worker": "node --test scripts/publish-worker.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
@@ -60,5 +61,5 @@
     "typescript": "^5.6.0",
     "vitest": "^4.0.17"
   },
-  "packageManager": "pnpm@9.0.0"
+  "packageManager": "pnpm@12.30.1"
 }
