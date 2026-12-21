@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Standing on the shoulders of tech giants - a knowledge graph of influential people, works, and institutions",
   "scripts": {
+    "predev": "pnpm run generate:graph",
     "dev": "astro dev",
     "prebuild": "node scripts/generate-og-image.mjs && node scripts/generate-pack-og-images.mjs && node scripts/generate-graph-data.mjs",
     "build": "astro build",
