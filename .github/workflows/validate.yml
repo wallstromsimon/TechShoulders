@@ -1,10 +1,16 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -12,45 +18,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '20'
-          cache: 'pnpm'
+          node-version-file: .node-version
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: package.json
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      # 1. Type checking (astro check)
-      - name: Type check
-        run: pnpm typecheck
-
-      # 2. Lint (ESLint)
-      - name: Lint
-        run: pnpm lint
-
-      # 3. Format check (Prettier)
-      - name: Format check
-        run: pnpm format:check
-
-      # 4. Unit tests (Vitest)
-      - name: Run tests
-        run: pnpm test
-
-      # 5. Content schema validation + dangling edges check
-      - name: Validate content schemas
-        run: pnpm validate
-
-      # 6. Link checker (internal links + source anchors)
-      - name: Check links
-        run: pnpm check-links
-
-      # 7. Build (ensures everything compiles)
-      - name: Build site
-        run: pnpm build
+      - name: Run CI checks
+        run: pnpm run ci

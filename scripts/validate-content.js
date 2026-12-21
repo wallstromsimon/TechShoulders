@@ -14,18 +14,18 @@
  *
  * IMPORTANT: Schema Sync Requirement
  * ----------------------------------
- * The Zod schemas defined below MUST be kept in sync with src/content/config.ts.
+ * The Zod schemas defined below MUST be kept in sync with src/content.config.ts.
  * The schemas here are a simplified version (no Astro image() helper) for
  * standalone Node.js validation.
  *
  * When updating content schemas:
- * 1. Update src/content/config.ts (canonical source)
+ * 1. Update src/content.config.ts (canonical source)
  * 2. Mirror the changes here (without Astro-specific types)
  * 3. Run `pnpm validate` to verify
  *
  * Key differences from config.ts:
  * - imageSchema.file uses z.string() instead of Astro's image()
- * - linksSchema.url uses z.string() instead of z.string().url()
+ * - linksSchema.url uses z.string() instead of z.url()
  *   (simpler validation for standalone script)
  */
 
@@ -54,7 +54,7 @@ const inlineEdgeSchema = z.object({
   year: z.number().optional(),
 });
 
-// Schema definitions (matching src/content/config.ts)
+// Schema definitions (matching src/content.config.ts)
 const imageSchema = z.object({
   file: z.string(), // Local path to image in src/assets/
   source: z.string(), // URL for attribution

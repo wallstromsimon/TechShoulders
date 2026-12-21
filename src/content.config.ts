@@ -1,4 +1,6 @@
-import { z, defineCollection, type SchemaContext } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Slug validation: lowercase letters, numbers, hyphens only
 const slugSchema = z
@@ -41,7 +43,7 @@ const linksSchema = z
   .array(
     z.object({
       label: z.string(),
-      url: z.string().url(),
+      url: z.url(),
     })
   )
   .optional();
@@ -52,7 +54,7 @@ const createImageSchema = (image: SchemaContext['image']) =>
   z
     .object({
       file: image(),
-      source: z.string().url(),
+      source: z.url(),
       author: z.string(),
       license: z.string(),
     })
@@ -64,7 +66,7 @@ const createImageSchema = (image: SchemaContext['image']) =>
 // =============================================================================
 
 const people = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/people', pattern: '**/[^_]*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
       // Identity (required, stable)
@@ -89,7 +91,7 @@ const people = defineCollection({
 });
 
 const works = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/works', pattern: '**/[^_]*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
       // Identity (required, stable)
@@ -113,7 +115,7 @@ const works = defineCollection({
 });
 
 const institutions = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/institutions', pattern: '**/[^_]*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
       // Identity (required, stable)
@@ -137,7 +139,7 @@ const institutions = defineCollection({
 });
 
 const packs = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/packs', pattern: '**/[^_]*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
       // Identity (required, stable)
