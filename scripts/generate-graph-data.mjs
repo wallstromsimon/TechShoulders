@@ -2,12 +2,10 @@
 
 /**
  * Generate precomputed graph data for TechShoulders
- * Outputs:
- *   - public/graph.json (nodes and edges for visualization)
- *   - public/search-index.json (searchable node data)
+ * Outputs public/graph.json (nodes and edges for visualization).
  */
 
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -123,9 +121,7 @@ function loadNodes() {
           id: data.id,
           name: data.name,
           kind: 'people',
-          subtitle: data.title,
           domains: data.domains || [],
-          era: data.era,
         });
       }
     }
@@ -143,9 +139,7 @@ function loadNodes() {
           id: data.id,
           name: data.name,
           kind: 'works',
-          subtitle: data.kind,
           domains: data.domains || [],
-          year: data.year,
         });
       }
     }
@@ -163,9 +157,7 @@ function loadNodes() {
           id: data.id,
           name: data.name,
           kind: 'institutions',
-          subtitle: data.kind,
           domains: [],
-          location: data.location,
         });
       }
     }
@@ -235,18 +227,13 @@ function generate() {
     })),
   };
 
-  // Build search-index.json (full searchable data)
-  const searchIndex = nodes;
+  // Astro 7 prioritizes public files over endpoints. Clear the old generated
+  // index so src/pages/search-index.json.ts can include images, domains and eras.
+  rmSync(join(OUTPUT_DIR, 'search-index.json'), { force: true });
 
-  // Write outputs
   const graphPath = join(OUTPUT_DIR, 'graph.json');
-  const searchPath = join(OUTPUT_DIR, 'search-index.json');
-
   writeFileSync(graphPath, JSON.stringify(graphData, null, 2));
-  writeFileSync(searchPath, JSON.stringify(searchIndex, null, 2));
-
   console.log(`\n✓ Generated ${graphPath}`);
-  console.log(`✓ Generated ${searchPath}`);
 }
 
 generate();

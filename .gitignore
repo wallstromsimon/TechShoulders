@@ -35,3 +35,8 @@ pnpm-debug.log*
 
 # Test coverage
 coverage/
+
+# Local Cloudflare state
+.dev.vars
+.dev.vars.*
+.wrangler/

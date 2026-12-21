@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NodeCard from '../../components/NodeCard.astro';
 import PackProgress from '../../components/PackProgress';
@@ -59,7 +60,7 @@ const graphEdgesFormatted = graphEdges.map((e) => ({
 }));
 
 // Render the MDX content
-const { Content } = await pack.render();
+const { Content } = await render(pack);
 
 // Get OG image - prefer generated pack OG image, then pack image, then first card's image
 let ogImage: string | undefined = `/og/pack-${pack.data.id}.png`;

@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NodeHeader from '../../components/NodeHeader.astro';
 import NodeAttribution from '../../components/NodeAttribution.astro';
@@ -28,7 +29,7 @@ if (!result) {
 }
 
 const { kind, entry } = result;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 // Load all data for related items lookup
 const allData = await loadAll();
