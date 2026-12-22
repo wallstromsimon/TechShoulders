@@ -79,7 +79,7 @@ pnpm preview
 
 ## Deployment
 
-Workers Builds serves `dist/` as static assets on `techshoulders-web`.
+Workers Builds serves `dist/` as static assets on `techshoulders`.
 Use the repository root as the build directory. Read Node from
 `.node-version` and pnpm from `package.json` (`packageManager`). Leave
 `NODE_VERSION` and `PNPM_VERSION` unset.
@@ -104,9 +104,9 @@ Worker custom domains for TLS. Configure a Cloudflare Single Redirect in
 each zone from the exact `www` hostname to its matching non-`www` HTTPS
 hostname with a 301, preserving the path and query string.
 
-For the initial cutover, test the branch preview before releasing the
-custom domains from Pages. Deploy from `main`, then confirm TLS, redirects,
-the homepage and a real 404 response before retiring the Pages project.
+After deploying from `main`, verify the live Worker version, TLS, www
+redirects, the homepage and a real 404 response. Use the previous Worker
+version for rollback.
 
 ## Project structure
 
