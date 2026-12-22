@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'; upgrade-insecure-requests
+
+# Cover production workers.dev hostname plus Version, Preview, and Deployment URLs
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

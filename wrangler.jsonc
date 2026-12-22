@@ -1,0 +1,33 @@
+{
+  "name": "techshoulders-web",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "techshoulders.kihlbergwallstrom.com",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "techshoulders.simonwallstrom.se",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "www.techshoulders.kihlbergwallstrom.com",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "www.techshoulders.simonwallstrom.se",
+      "custom_domain": true,
+    },
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "build": {
+    "command": "sh scripts/publish-worker.sh check",
+  },
+}
