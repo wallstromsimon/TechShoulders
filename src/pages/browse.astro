@@ -97,12 +97,12 @@ const allEntries = [
 </BaseLayout>
 
 <script>
-  // Fetch search index and initialize Fuse.js
+  import type { SearchableNode } from '../lib/data';
+
   Promise.all([
-    fetch('/search-index.json').then((r) => r.json()),
-    // @ts-expect-error - CDN import
-    import('https://cdn.jsdelivr.net/npm/fuse.js@7.1.0/dist/fuse.mjs'),
-  ]).then(([searchIndex, { default: Fuse }]: [any, { default: any }]) => {
+    fetch('/search-index.json').then((r): Promise<SearchableNode[]> => r.json()),
+    import('fuse.js'),
+  ]).then(([searchIndex, { default: Fuse }]) => {
     const fuse = new Fuse(searchIndex, {
       keys: [
         { name: 'name', weight: 2 },
@@ -163,7 +163,7 @@ const allEntries = [
       }
 
       searchResults.innerHTML = results
-        .map((result: any) => {
+        .map((result) => {
           const item = result.item;
           const kindClass = `kind-${item.kind}`;
           const kindLabel =
@@ -210,7 +210,7 @@ const allEntries = [
       let searchMatchIds: Set<string> | null = null;
       if (currentSearchTerm.length >= 2) {
         const results = fuse.search(currentSearchTerm);
-        searchMatchIds = new Set(results.map((r: any) => r.item.id));
+        searchMatchIds = new Set(results.map((r) => r.item.id));
       }
 
       gridItems.forEach((item) => {
