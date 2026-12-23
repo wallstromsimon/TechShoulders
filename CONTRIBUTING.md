@@ -68,7 +68,7 @@ Powers the majority of web servers<sup><a href="#source-1">[1]</a></sup>
 **Sources section format:**
 
 ```markdown
----
+***
 
 ## Sources
 
