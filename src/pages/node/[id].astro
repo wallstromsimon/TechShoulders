@@ -143,91 +143,74 @@ const ogType = kind === 'people' ? 'profile' : 'article';
 <BaseLayout title={entry.data.name} description={description} image={ogImage} type={ogType}>
   <NodeHeader name={entry.data.name} kind={kind} meta={meta} image={entry.data.image} />
 
-  {
-    domains.length > 0 && (
-      <div class="domains">
-        {domains.map((domain) => (
-          <a href={`/browse?domain=${encodeURIComponent(domain)}`} class="domain-link">
-            {domain}
-          </a>
-        ))}
-      </div>
-    )
-  }
+  {domains.length > 0 && (
+    <div class="domains">
+      {domains.map((domain) => (
+        <a href={`/browse?domain=${encodeURIComponent(domain)}`} class="domain-link">
+          {domain}
+        </a>
+      ))}
+    </div>
+  )}
 
   <article class="content">
     <Content />
   </article>
 
-  {
-    kind === 'people' && signatureWorks.length > 0 && (
-      <section class="related-section">
-        <h2>Signature Works</h2>
-        <div class="related-grid">
-          {signatureWorks.map(({ entry: work, label }) => (
-            <NodeCard entry={work} kind="works" variant="compact" relationshipLabel={label} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {kind === 'people' && signatureWorks.length > 0 && (
+    <section class="related-section">
+      <h2>Signature Works</h2>
+      <div class="related-grid">
+        {signatureWorks.map(({ entry: work, label }) => (
+          <NodeCard entry={work} kind="works" variant="compact" relationshipLabel={label} />
+        ))}
+      </div>
+    </section>
+  )}
 
-  {
-    kind === 'people' && relatedInstitutions.length > 0 && (
-      <section class="related-section">
-        <h2>Related Institutions</h2>
-        <div class="related-grid">
-          {relatedInstitutions.map(({ entry: inst, label }) => (
-            <NodeCard
-              entry={inst}
-              kind="institutions"
-              variant="compact"
-              relationshipLabel={label}
-            />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {kind === 'people' && relatedInstitutions.length > 0 && (
+    <section class="related-section">
+      <h2>Related Institutions</h2>
+      <div class="related-grid">
+        {relatedInstitutions.map(({ entry: inst, label }) => (
+          <NodeCard entry={inst} kind="institutions" variant="compact" relationshipLabel={label} />
+        ))}
+      </div>
+    </section>
+  )}
 
-  {
-    kind === 'works' && relatedPeople.length > 0 && (
-      <section class="related-section">
-        <h2>Key Contributors</h2>
-        <div class="related-grid">
-          {relatedPeople.map(({ entry: person, label }) => (
-            <NodeCard entry={person} kind="people" variant="compact" relationshipLabel={label} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {kind === 'works' && relatedPeople.length > 0 && (
+    <section class="related-section">
+      <h2>Key Contributors</h2>
+      <div class="related-grid">
+        {relatedPeople.map(({ entry: person, label }) => (
+          <NodeCard entry={person} kind="people" variant="compact" relationshipLabel={label} />
+        ))}
+      </div>
+    </section>
+  )}
 
-  {
-    kind === 'institutions' && institutionPeople.length > 0 && (
-      <section class="related-section">
-        <h2>Notable People</h2>
-        <div class="related-grid">
-          {institutionPeople.map(({ entry: person, label }) => (
-            <NodeCard entry={person} kind="people" variant="compact" relationshipLabel={label} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {kind === 'institutions' && institutionPeople.length > 0 && (
+    <section class="related-section">
+      <h2>Notable People</h2>
+      <div class="related-grid">
+        {institutionPeople.map(({ entry: person, label }) => (
+          <NodeCard entry={person} kind="people" variant="compact" relationshipLabel={label} />
+        ))}
+      </div>
+    </section>
+  )}
 
-  {
-    kind === 'people' && (entry as PersonEntry).data.whyYouCare && (
-      <section class="why-care">
-        <h2>Why You Should Care</h2>
-        <ul class="reasons">
-          {(entry as PersonEntry).data.whyYouCare!.map((reason) => (
-            <li>{reason}</li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  {kind === 'people' && (entry as PersonEntry).data.whyYouCare && (
+    <section class="why-care">
+      <h2>Why You Should Care</h2>
+      <ul class="reasons">
+        {(entry as PersonEntry).data.whyYouCare!.map((reason) => (
+          <li>{reason}</li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <NodeLinks links={entry.data.links} />
 

@@ -26,30 +26,26 @@ const packsWithCounts = await Promise.all(
   </div>
 
   <div class="packs-grid">
-    {
-      packsWithCounts.map(({ pack, cardCount }) => (
-        <a href={`/packs/${pack.data.id}`} class="pack-card">
-          <div class="pack-icon">{pack.data.icon || '📦'}</div>
-          <div class="pack-content">
-            <h2 class="pack-title">{pack.data.name}</h2>
-            <p class="pack-description">{pack.data.description}</p>
-            <div class="pack-meta">
-              <span class="card-count">{cardCount} cards</span>
-              <span class="pack-cta">Start learning →</span>
-            </div>
+    {packsWithCounts.map(({ pack, cardCount }) => (
+      <a href={`/packs/${pack.data.id}`} class="pack-card">
+        <div class="pack-icon">{pack.data.icon || '📦'}</div>
+        <div class="pack-content">
+          <h2 class="pack-title">{pack.data.name}</h2>
+          <p class="pack-description">{pack.data.description}</p>
+          <div class="pack-meta">
+            <span class="card-count">{cardCount} cards</span>
+            <span class="pack-cta">Start learning →</span>
           </div>
-        </a>
-      ))
-    }
+        </div>
+      </a>
+    ))}
   </div>
 
-  {
-    packs.length === 0 && (
-      <div class="empty-state">
-        <p>No packs available yet. Check back soon!</p>
-      </div>
-    )
-  }
+  {packs.length === 0 && (
+    <div class="empty-state">
+      <p>No packs available yet. Check back soon!</p>
+    </div>
+  )}
 </BaseLayout>
 
 <style>

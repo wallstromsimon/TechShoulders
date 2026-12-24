@@ -49,17 +49,17 @@
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.76.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^1.5.0",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
-    "typescript": "^5.6.0",
-    "vitest": "^4.1.12",
-    "wrangler": "4.176.2"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

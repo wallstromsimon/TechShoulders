@@ -23,7 +23,9 @@ const featuredWorks = works.slice(0, 2);
       directory of the pioneers who built the digital world.
     </p>
     <div class="hero-actions">
-      <a href="/browse" class="btn-primary">Browse Collection</a>
+      <a href="/browse" class="btn-primary">
+        Browse Collection
+      </a>
       <span class="stat">{totalCount} items to discover</span>
     </div>
   </div>
@@ -57,29 +59,25 @@ const featuredWorks = works.slice(0, 2);
     </a>
   </section>
 
-  {
-    featuredPerson && (
-      <section class="featured-section">
-        <h2>Featured Pioneer</h2>
-        <div class="featured-grid">
-          <NodeCard entry={featuredPerson} kind="people" variant="featured" />
-        </div>
-      </section>
-    )
-  }
+  {featuredPerson && (
+    <section class="featured-section">
+      <h2>Featured Pioneer</h2>
+      <div class="featured-grid">
+        <NodeCard entry={featuredPerson} kind="people" variant="featured" />
+      </div>
+    </section>
+  )}
 
-  {
-    featuredWorks.length > 0 && (
-      <section class="featured-section">
-        <h2>Notable Works</h2>
-        <div class="featured-grid wide">
-          {featuredWorks.map((work) => (
-            <NodeCard entry={work} kind="works" />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {featuredWorks.length > 0 && (
+    <section class="featured-section">
+      <h2>Notable Works</h2>
+      <div class="featured-grid wide">
+        {featuredWorks.map((work) => (
+          <NodeCard entry={work} kind="works" />
+        ))}
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
