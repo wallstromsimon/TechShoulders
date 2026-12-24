@@ -39,13 +39,11 @@ const hasImage = !!data.image?.file;
 
 <a href={`/node/${data.id}`} class={`node-card ${variant} kind-${kind}`}>
   <div class="card-inner">
-    {
-      hasImage && variant !== 'compact' && (
-        <div class="card-image">
-          <Image src={data.image!.file} alt={data.name} width={400} height={160} loading="lazy" />
-        </div>
-      )
-    }
+    {hasImage && variant !== 'compact' && (
+      <div class="card-image">
+        <Image src={data.image!.file} alt={data.name} width={400} height={160} loading="lazy" />
+      </div>
+    )}
 
     <div class="card-content">
       <div class="card-header">
@@ -57,23 +55,19 @@ const hasImage = !!data.image?.file;
 
       {relationshipLabel && <p class="relationship-label">— {relationshipLabel}</p>}
 
-      {
-        kind === 'people' && (data as PersonEntry['data']).title && (
-          <p class="card-subtitle">{(data as PersonEntry['data']).title}</p>
-        )
-      }
+      {kind === 'people' && (data as PersonEntry['data']).title && (
+        <p class="card-subtitle">{(data as PersonEntry['data']).title}</p>
+      )}
 
       <p class="card-meta">{subtitle}</p>
 
-      {
-        domains.length > 0 && variant !== 'compact' && (
-          <div class="card-domains">
-            {domains.slice(0, 3).map((domain) => (
-              <span class="domain-tag">{domain}</span>
-            ))}
-          </div>
-        )
-      }
+      {domains.length > 0 && variant !== 'compact' && (
+        <div class="card-domains">
+          {domains.slice(0, 3).map((domain) => (
+            <span class="domain-tag">{domain}</span>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </a>

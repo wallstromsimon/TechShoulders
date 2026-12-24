@@ -90,7 +90,9 @@ const difficultyInfo = difficultyConfig[difficulty];
   type="article"
 >
   <div class="pack-page">
-    <a href="/packs" class="back-link">← All Packs</a>
+    <a href="/packs" class="back-link">
+      ← All Packs
+    </a>
 
     <!-- Collectible Card Header -->
     <div class="pack-card">
@@ -108,38 +110,30 @@ const difficultyInfo = difficultyConfig[difficulty];
 
       <div class="card-stats">
         <div class="stat-grid">
-          {
-            stats.people > 0 && (
-              <div class="stat-item">
-                <span class="stat-value">{stats.people}</span>
-                <span class="stat-label">People</span>
-              </div>
-            )
-          }
-          {
-            stats.works > 0 && (
-              <div class="stat-item">
-                <span class="stat-value">{stats.works}</span>
-                <span class="stat-label">Works</span>
-              </div>
-            )
-          }
-          {
-            stats.institutions > 0 && (
-              <div class="stat-item">
-                <span class="stat-value">{stats.institutions}</span>
-                <span class="stat-label">Institutions</span>
-              </div>
-            )
-          }
-          {
-            pack.data.estimatedTime && (
-              <div class="stat-item">
-                <span class="stat-value stat-time">{pack.data.estimatedTime}</span>
-                <span class="stat-label">Est. Time</span>
-              </div>
-            )
-          }
+          {stats.people > 0 && (
+            <div class="stat-item">
+              <span class="stat-value">{stats.people}</span>
+              <span class="stat-label">People</span>
+            </div>
+          )}
+          {stats.works > 0 && (
+            <div class="stat-item">
+              <span class="stat-value">{stats.works}</span>
+              <span class="stat-label">Works</span>
+            </div>
+          )}
+          {stats.institutions > 0 && (
+            <div class="stat-item">
+              <span class="stat-value">{stats.institutions}</span>
+              <span class="stat-label">Institutions</span>
+            </div>
+          )}
+          {pack.data.estimatedTime && (
+            <div class="stat-item">
+              <span class="stat-value stat-time">{pack.data.estimatedTime}</span>
+              <span class="stat-label">Est. Time</span>
+            </div>
+          )}
         </div>
         <div class="card-total">
           <span class="total-count">{stats.total}</span>
@@ -157,54 +151,50 @@ const difficultyInfo = difficultyConfig[difficulty];
     <section class="pack-section">
       <h2>Learning Path</h2>
       <div class="learning-path">
-        {
-          cardEntries.map(
-            (nodeResult, index) =>
-              nodeResult && (
-                <div class="path-item" data-card-id={cards[index].id}>
-                  <div class="path-row">
-                    <div class="path-number">{index + 1}</div>
-                    <div class="path-card">
-                      <NodeCard entry={nodeResult.entry} kind={nodeResult.kind} variant="compact" />
-                    </div>
+        {cardEntries.map(
+          (nodeResult, index) =>
+            nodeResult && (
+              <div class="path-item" data-card-id={cards[index].id}>
+                <div class="path-row">
+                  <div class="path-number">{index + 1}</div>
+                  <div class="path-card">
+                    <NodeCard entry={nodeResult.entry} kind={nodeResult.kind} variant="compact" />
                   </div>
-                  {index < cardEntries.length - 1 && (
-                    <div class="path-connector">
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path d="M12 5v14M19 12l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  )}
                 </div>
-              )
-          )
-        }
+                {index < cardEntries.length - 1 && (
+                  <div class="path-connector">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            )
+        )}
       </div>
     </section>
 
-    {
-      graphEdges.length > 0 && (
-        <section class="pack-section graph-section">
-          <h2>Connections</h2>
-          <p class="section-description">
-            See how the items in this pack are connected to each other.
-          </p>
-          <InfluenceGraph
-            client:load
-            nodes={graphNodesFormatted}
-            edges={graphEdgesFormatted}
-            allDomains={[...new Set(graphNodesFormatted.flatMap((n) => n.domains))].sort()}
-          />
-        </section>
-      )
-    }
+    {graphEdges.length > 0 && (
+      <section class="pack-section graph-section">
+        <h2>Connections</h2>
+        <p class="section-description">
+          See how the items in this pack are connected to each other.
+        </p>
+        <InfluenceGraph
+          client:load
+          nodes={graphNodesFormatted}
+          edges={graphEdgesFormatted}
+          allDomains={[...new Set(graphNodesFormatted.flatMap((n) => n.domains))].sort()}
+        />
+      </section>
+    )}
 
     <section class="pack-section pack-content">
       <Content />
@@ -213,7 +203,9 @@ const difficultyInfo = difficultyConfig[difficulty];
     <div class="pack-share">
       <h3>Share this pack</h3>
       <p>Help others discover this learning path.</p>
-      <button class="share-btn" id="copy-link">Copy link</button>
+      <button class="share-btn" id="copy-link">
+        Copy link
+      </button>
     </div>
   </div>
 </BaseLayout>

@@ -49,7 +49,9 @@ const allEntries = [
       <label for="filter-domain">Domain</label>
       <select id="filter-domain">
         <option value="">All Domains</option>
-        {allDomains.map((domain) => <option value={domain}>{domain}</option>)}
+        {allDomains.map((domain) => (
+          <option value={domain}>{domain}</option>
+        ))}
       </select>
     </div>
 
@@ -57,11 +59,15 @@ const allEntries = [
       <label for="filter-era">Era</label>
       <select id="filter-era">
         <option value="">All Eras</option>
-        {allEras.map((era) => <option value={era}>{era}</option>)}
+        {allEras.map((era) => (
+          <option value={era}>{era}</option>
+        ))}
       </select>
     </div>
 
-    <button id="clear-filters" class="clear-btn">Clear Filters</button>
+    <button id="clear-filters" class="clear-btn">
+      Clear Filters
+    </button>
   </div>
 
   <div class="stats">
@@ -69,25 +75,23 @@ const allEntries = [
   </div>
 
   <div class="card-grid" id="card-grid">
-    {
-      allEntries.map(({ entry, kind }) => (
-        <div
-          class="grid-item"
-          data-id={entry.data.id}
-          data-kind={kind}
-          data-domains={JSON.stringify(
-            kind === 'people'
+    {allEntries.map(({ entry, kind }) => (
+      <div
+        class="grid-item"
+        data-id={entry.data.id}
+        data-kind={kind}
+        data-domains={JSON.stringify(
+          kind === 'people'
+            ? (entry.data as any).domains || []
+            : kind === 'works'
               ? (entry.data as any).domains || []
-              : kind === 'works'
-                ? (entry.data as any).domains || []
-                : []
-          )}
-          data-era={kind === 'people' ? (entry.data as any).era : ''}
-        >
-          <NodeCard entry={entry} kind={kind} />
-        </div>
-      ))
-    }
+              : []
+        )}
+        data-era={kind === 'people' ? (entry.data as any).era : ''}
+      >
+        <NodeCard entry={entry} kind={kind} />
+      </div>
+    ))}
   </div>
 
   <div id="no-results" class="no-results" hidden>
